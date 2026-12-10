@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Foundation\Application;
@@ -12,10 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
 
-        // Trust Render reverse proxy in production
-        if (app()->environment('production')) {
-            $middleware->trustProxies(at: '*');
-        }
+        // Trust Render reverse proxy
+        $middleware->trustProxies(at: '*');
 
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
